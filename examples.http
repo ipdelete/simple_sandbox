@@ -1,0 +1,31 @@
+### Successful execution - Hello World
+POST http://localhost:8080/execute
+Content-Type: application/json
+
+{
+    "code": "print('Hello, Sandbox!')\nfor i in range(3):\n    print(f'Count: {i}')"
+}
+
+### Error case - Syntax error
+POST http://localhost:8080/execute
+Content-Type: application/json
+
+{
+    "code": "print('Missing parenthesis'"
+}
+
+### Error case - Runtime exception
+POST http://localhost:8080/execute
+Content-Type: application/json
+
+{
+    "code": "x = 1 / 0"
+}
+
+### Timeout case - Infinite loop (will timeout after 30s)
+POST http://localhost:8080/execute
+Content-Type: application/json
+
+{
+    "code": "import time\nwhile True:\n    time.sleep(1)"
+}
